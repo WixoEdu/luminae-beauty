@@ -5,7 +5,7 @@ export const skinExpertiseFaqs = [
   },
   {
     q: '¿Qué incluye la primera visita?',
-    a: 'Incluye conversación detallada, revisión de productos y tratamientos anteriores, lectura estética del estado actual, protocolo personalizado, recomendaciones y un plan inicial. La sesión individual dura 1h30 y cuesta $249.',
+    a: 'Incluye conversación detallada, revisión de productos y tratamientos anteriores, lectura estética del estado actual, protocolo personalizado, recomendaciones y un plan inicial.',
   },
   {
     q: '¿Debo llevar mis productos?',
