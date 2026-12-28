@@ -67,6 +67,11 @@ function stripHtml(html: string) {
   return decodeEntities(html.replace(/<[^>]*>/g, '')).trim()
 }
 
+// El título de la página ya es el h1: los h1 escritos dentro del artículo pasan a h2.
+function demoteH1(html: string) {
+  return html.replace(/<(\/?)h1(?=[\s>])/gi, '<$1h2')
+}
+
 function mapPost(wp: WPPost): Post {
   const categories = wp._embedded?.['wp:term']?.[0]?.map(term => term.name) ?? []
   const img = wp._embedded?.['wp:featuredmedia']?.[0]?.source_url || FALLBACK_IMAGE
@@ -81,7 +86,7 @@ function mapPost(wp: WPPost): Post {
     title: decodeEntities(wp.title.rendered),
     excerpt: stripHtml(wp.excerpt.rendered).replace(/\s*\[…\]$/, '…'),
     img,
-    content: wp.content.rendered,
+    content: demoteH1(wp.content.rendered),
   }
 }
 
