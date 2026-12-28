@@ -50,6 +50,10 @@
   overflow: hidden;
 }
 
+.panel[hidden] {
+  display: none;
+}
+
 .panelText {
   padding: 48px;
   display: flex;

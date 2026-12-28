@@ -25,14 +25,14 @@ export default function Testimonials() {
   return (
     <section className={styles.testimonials}>
       <div className="container">
-        <h3 className={styles.heading}>
+        <h2 className={styles.heading}>
           Lo que dicen<br /><em>nuestras clientas</em>
-        </h3>
+        </h2>
         <div className={styles.grid}>
           {testimonials.map((t) => (
             <div key={t.name} className={styles.card}>
               <div className={styles.sparkle}>✦</div>
-              <h5 className={styles.cardTitle}>{t.title}</h5>
+              <h3 className={styles.cardTitle}>{t.title}</h3>
               <p className={styles.cardText}>"{t.text}"</p>
               <div className={styles.author}>
                 <span className={styles.name}>{t.name}</span>

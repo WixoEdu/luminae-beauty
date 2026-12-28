@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import { useRef, useEffect } from 'react'
+import BookingButton from './BookingButton'
 import styles from './Promotions.module.css'
 
 const promos = [
@@ -41,9 +42,9 @@ export default function Promotions() {
       {/* Title sits above the cards in normal flow */}
       <div className={`container ${styles.titleBlock}`}>
         <p className={styles.eyebrow}>Planes La Clinique</p>
-        <h3 className={styles.heading}>
+        <h2 className={styles.heading}>
           Elige cómo vivir<br /><em>Skin Expertise</em>
-        </h3>
+        </h2>
       </div>
 
       {/*
@@ -61,7 +62,7 @@ export default function Promotions() {
           >
             <Image
               src={p.img}
-              alt={p.desc}
+              alt=""
               fill
               sizes="(max-width:768px) 100vw, 90vw"
               style={{ objectFit: 'cover', objectPosition: 'center' }}
@@ -76,7 +77,7 @@ export default function Promotions() {
               <div className={styles.giftIcon}><GiftIcon /></div>
               <p className={styles.pct}>{p.pct} <em>{p.label}</em></p>
               <p className={styles.desc}>{p.desc}</p>
-              <a href="#" className={styles.btn}>Reservar hoy &rarr;</a>
+              <BookingButton className={styles.btn}>Reservar hoy &rarr;</BookingButton>
             </div>
           </div>
         ))}

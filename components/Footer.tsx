@@ -61,7 +61,7 @@ export default function Footer() {
               href.startsWith('#') ? (
                 <a
                   key={label}
-                  href={href}
+                  href={`/${href}`}
                   className={styles.colLink}
                   onClick={e => handleAnchorClick(e, href)}
                 >
@@ -81,7 +81,7 @@ export default function Footer() {
           <p className={styles.colTitle}>Contacto</p>
           <address className={styles.address}>
             <p>Momentum Escazú, Autopista Próspero Fernández, San Rafael, San José, Costa Rica</p>
-            <p><a href="https://wa.me/50689700298" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+            <p><a href="https://wa.me/50689700298" target="_blank" rel="noopener noreferrer">WhatsApp +506 8970 0298</a></p>
             <p><a href="mailto:admin@lacliniquecr.com">admin@lacliniquecr.com</a></p>
           </address>
         </div>

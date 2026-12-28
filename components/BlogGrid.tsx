@@ -56,7 +56,7 @@ function PostContent({ post }: { post: Post }) {
   return (
     <div className={styles.textCol}>
       <div className={styles.meta}>
-        <span className={styles.metaItem}><ClockIcon />{post.date}</span>
+        <span className={styles.metaItem}><ClockIcon /><time dateTime={post.publishedAt}>{post.date}</time></span>
         <span className={styles.metaItem}><FolderIcon />{post.categories.join(', ').toUpperCase()}</span>
       </div>
       <h2 className={styles.title}>{post.title}</h2>

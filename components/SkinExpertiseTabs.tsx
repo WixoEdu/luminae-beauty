@@ -81,16 +81,19 @@ const tabs = [
 
 export default function SkinExpertiseTabs() {
   const [active, setActive] = useState(0)
-  const current = tabs[active]
 
   return (
     <section className={styles.section}>
       <div className="container">
         <div className={styles.card}>
-          <div className={styles.tabBar}>
+          <div className={styles.tabBar} role="tablist" aria-label="Skin Expertise">
             {tabs.map((t, i) => (
               <button
                 key={t.label}
+                id={`skin-expertise-tab-${i}`}
+                role="tab"
+                aria-selected={i === active}
+                aria-controls={`skin-expertise-panel-${i}`}
                 className={`${styles.tabBtn} ${i === active ? styles.tabBtnActive : ''}`}
                 onClick={() => setActive(i)}
                 type="button"
@@ -100,27 +103,37 @@ export default function SkinExpertiseTabs() {
             ))}
           </div>
 
-          <div className={styles.panel}>
-            <div className={styles.panelText}>
-              <h3 className={styles.panelTitle}>{current.title}</h3>
-              {current.intro && <p className={styles.panelIntro}>{current.intro}</p>}
-              <ul className={styles.panelList}>
-                {current.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+          {/* Todos los paneles van en el HTML para que buscadores e IA lean su contenido. */}
+          {tabs.map((current, i) => (
+            <div
+              key={current.label}
+              id={`skin-expertise-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`skin-expertise-tab-${i}`}
+              hidden={i !== active}
+              className={styles.panel}
+            >
+              <div className={styles.panelText}>
+                <h2 className={styles.panelTitle}>{current.title}</h2>
+                {current.intro && <p className={styles.panelIntro}>{current.intro}</p>}
+                <ul className={styles.panelList}>
+                  {current.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
 
-            <div className={styles.panelImage}>
-              <Image
-                src={current.image}
-                alt={current.title}
-                fill
-                sizes="(max-width:900px) 100vw, 45vw"
-                style={{ objectFit: 'cover' }}
-              />
+              <div className={styles.panelImage}>
+                <Image
+                  src={current.image}
+                  alt={current.title}
+                  fill
+                  sizes="(max-width:900px) 100vw, 45vw"
+                  style={{ objectFit: 'cover' }}
+                />
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

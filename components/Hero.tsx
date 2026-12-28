@@ -127,8 +127,8 @@ export default function Hero() {
         {/* Base: before (natural skin) — always visible */}
         <div className={styles.imgBase}>
           <Image
-            src="/before.png"
-            alt="Antes del tratamiento"
+            src="/before.jpg"
+            alt="Rostro de mujer con la piel al natural"
             fill
             priority
             sizes="100vw"
@@ -140,8 +140,8 @@ export default function Hero() {
         {/* Reveal: after (treated skin) — feathered spotlight on hover/touch */}
         <div ref={revealRef} className={styles.imgReveal}>
           <Image
-            src="/after.png"
-            alt="Después del tratamiento"
+            src="/after.jpg"
+            alt="El mismo rostro con la piel luminosa"
             fill
             priority
             sizes="100vw"

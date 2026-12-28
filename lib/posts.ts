@@ -4,6 +4,8 @@ export type Post = {
   id: number
   slug: string
   date: string
+  publishedAt: string
+  modifiedAt: string
   categories: string[]
   title: string
   excerpt: string
@@ -21,6 +23,8 @@ type WPPost = {
   id: number
   slug: string
   date: string
+  date_gmt: string
+  modified_gmt: string
   title: WPRendered
   excerpt: WPRendered
   content: WPRendered
@@ -48,7 +52,7 @@ function formatDate(iso: string) {
 
 function decodeEntities(text: string) {
   return text
-    .replace(/&hellip;/g, '…')
+    .replace(/&hellip;|&#8230;/g, '…')
     .replace(/&laquo;/g, '«')
     .replace(/&raquo;/g, '»')
     .replace(/&nbsp;/g, ' ')
@@ -71,9 +75,11 @@ function mapPost(wp: WPPost): Post {
     id: wp.id,
     slug: wp.slug,
     date: formatDate(wp.date),
+    publishedAt: `${wp.date_gmt}Z`,
+    modifiedAt: `${wp.modified_gmt}Z`,
     categories,
     title: decodeEntities(wp.title.rendered),
-    excerpt: stripHtml(wp.excerpt.rendered),
+    excerpt: stripHtml(wp.excerpt.rendered).replace(/\s*\[…\]$/, '…'),
     img,
     content: wp.content.rendered,
   }
@@ -94,6 +100,11 @@ async function wpFetch<T>(path: string): Promise<T | null> {
 
 export async function getAllPosts(): Promise<Post[]> {
   const wpPosts = await wpFetch<WPPost[]>('posts?per_page=100&_embed=true')
+  // En producción se lanza el error para que Next conserve la última versión
+  // publicada; devolver [] haría que los artículos respondan 404 si el CMS cae.
+  if (!wpPosts && process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+    throw new Error('WordPress no respondió al pedir los artículos')
+  }
   return (wpPosts ?? []).map(mapPost)
 }
 

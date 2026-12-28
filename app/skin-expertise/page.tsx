@@ -8,18 +8,22 @@ import SkinExpertiseGallery from '@/components/SkinExpertiseGallery'
 import SkinExpertiseConnect from '@/components/SkinExpertiseConnect'
 import SkinExpertiseFAQ from '@/components/SkinExpertiseFAQ'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
+import { skinExpertiseFaqs } from '@/lib/faqs'
+import { breadcrumbSchema, faqSchema } from '@/lib/schema'
+import { pageMetadata } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Skin Expertise | La Clinique · Escazú',
+export const metadata: Metadata = pageMetadata({
+  title: 'Skin Expertise: análisis y cuidado de la piel en Escazú | La Clinique',
   description: 'Un espacio privado en Escazú dedicado al cuidado experto de la piel: tecnología de vanguardia, tratamientos signature y un equipo de expertos liderado por Charlotte Dibon.',
-  alternates: {
-    canonical: '/skin-expertise',
-  },
-}
+  path: '/skin-expertise',
+})
 
 export default function SkinExpertisePage() {
   return (
     <>
+      <JsonLd data={breadcrumbSchema([{ name: 'Skin Expertise', path: '/skin-expertise' }])} />
+      <JsonLd data={faqSchema(skinExpertiseFaqs)} />
       <Nav />
       <SkinExpertiseIntro />
       <SkinExpertiseTabs />

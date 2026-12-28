@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { getAllPosts } from '@/lib/posts'
-
-const BASE_URL = 'https://www.lacliniquecr.com'
+import { BASE_URL } from '@/lib/site'
 
 export const revalidate = 3600
 
@@ -32,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts()
   const postRoutes: MetadataRoute.Sitemap = posts.map(post => ({
     url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: post.modifiedAt,
     changeFrequency: 'monthly',
     priority: 0.6,
   }))

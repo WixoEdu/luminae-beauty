@@ -5,7 +5,10 @@ import PostHero from '@/components/PostHero'
 import PostBody from '@/components/PostBody'
 import PostSidebar from '@/components/PostSidebar'
 import Footer from '@/components/Footer'
+import JsonLd from '@/components/JsonLd'
 import { getAllPosts, getCategories, getPostBySlug, getRecentPosts } from '@/lib/posts'
+import { breadcrumbSchema, postSchema } from '@/lib/schema'
+import { pageMetadata } from '@/lib/site'
 import styles from './page.module.css'
 
 export const revalidate = 60
@@ -20,13 +23,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = await getPostBySlug(slug)
   if (!post) return {}
 
-  return {
+  return pageMetadata({
     title: `${post.title} | La Clinique · Blog`,
     description: post.excerpt,
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
-  }
+    path: `/blog/${slug}`,
+    image: { url: post.img, alt: post.title },
+    article: { publishedTime: post.publishedAt, modifiedTime: post.modifiedAt },
+  })
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -41,6 +44,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd data={postSchema(post)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
+      />
       <Nav />
       <PostHero post={post} />
       <section className={styles.section}>

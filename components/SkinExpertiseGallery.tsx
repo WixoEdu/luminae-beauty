@@ -5,11 +5,11 @@ import { useEffect, useRef } from 'react'
 import styles from './SkinExpertiseGallery.module.css'
 
 const images = [
-  { src: '/about_square.jpg', alt: 'Recepción La Clinique' },
-  { src: '/service_02.jpg',   alt: 'Tratamiento facial' },
-  { src: '/service_03.jpg',   alt: 'Sala de tratamiento' },
-  { src: '/service_04.jpg',   alt: 'Cuidado facial personalizado' },
-  { src: '/service_05.jpg',   alt: 'Espacio La Clinique' },
+  { src: '/about_square.jpg', alt: 'Aplicación de un protocolo facial con brocha' },
+  { src: '/service_02.jpg',   alt: 'Aplicación de sérum en el rostro' },
+  { src: '/service_03.jpg',   alt: 'Rostro con piel uniforme' },
+  { src: '/service_04.jpg',   alt: 'Detalle de piel hidratada' },
+  { src: '/service_05.jpg',   alt: 'Rostro con piel luminosa' },
 ]
 
 export default function SkinExpertiseGallery() {

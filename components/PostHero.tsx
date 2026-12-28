@@ -34,7 +34,7 @@ export default function PostHero({ post }: { post: Post }) {
         <p className={styles.eyebrow}>La Clinique · Blog</p>
         <h1 className={styles.title}>{post.title}</h1>
         <div className={styles.meta}>
-          <span className={styles.metaItem}><ClockIcon />{post.date}</span>
+          <span className={styles.metaItem}><ClockIcon /><time dateTime={post.publishedAt}>{post.date}</time></span>
           <span className={styles.metaItem}><FolderIcon />{post.categories.join(', ').toUpperCase()}</span>
         </div>
       </div>

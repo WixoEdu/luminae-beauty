@@ -19,13 +19,13 @@ export default function SkinExpertiseConnect() {
     <section className={styles.section}>
       <div className={`container ${styles.top}`}>
         <div className={styles.imgLeft}>
-          <Image src="/service_01.jpg" alt="Cuidado de piel La Clinique" fill sizes="(max-width:900px) 100vw, 30vw" style={{ objectFit: 'cover' }} />
+          <Image src="/service_01.jpg" alt="" fill sizes="(max-width:900px) 100vw, 30vw" style={{ objectFit: 'cover' }} />
         </div>
 
         <div className={styles.textCol}>
-          <h3 className={styles.heading}>
+          <h2 className={styles.heading}>
             Conéctate con nosotros<br /><em>en instagram</em>
-          </h3>
+          </h2>
           <p className={styles.handle}>@lacliniquecr</p>
           <a href="https://www.instagram.com/lacliniquecr/" target="_blank" rel="noopener noreferrer" className={styles.btn}>
             <span>Síguenos</span>
@@ -34,7 +34,7 @@ export default function SkinExpertiseConnect() {
         </div>
 
         <div className={styles.imgRight}>
-          <Image src="/promo_01.jpg" alt="Resultado de tratamiento La Clinique" fill sizes="(max-width:900px) 100vw, 30vw" style={{ objectFit: 'cover' }} />
+          <Image src="/promo_01.jpg" alt="" fill sizes="(max-width:900px) 100vw, 30vw" style={{ objectFit: 'cover' }} />
         </div>
       </div>
 

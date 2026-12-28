@@ -57,7 +57,7 @@ export default function SkinExpertiseIntro() {
           <div className={styles.imgMain}>
             <Image
               src="/about_main.jpg"
-              alt="Interior La Clinique Escazú"
+              alt="Piel luminosa y cuidada"
               fill
               priority
               sizes="(max-width:900px) 100vw, 55vw"
@@ -69,7 +69,7 @@ export default function SkinExpertiseIntro() {
             <div className={styles.imgSecondary}>
               <Image
                 src="/service_01.jpg"
-                alt="Tratamiento facial personalizado"
+                alt="Comparación del rostro con y sin luminosidad"
                 fill
                 sizes="(max-width:900px) 40vw, 320px"
                 style={{ objectFit: 'cover' }}
@@ -99,7 +99,7 @@ export default function SkinExpertiseIntro() {
           {features.map((f) => (
             <div key={f.title} className={styles.feature}>
               <div className={styles.featureIcon}>{f.icon}</div>
-              <h5 className={styles.featureTitle}>{f.title}</h5>
+              <h3 className={styles.featureTitle}>{f.title}</h3>
               <p className={styles.featureBody}>{f.body}</p>
             </div>
           ))}
