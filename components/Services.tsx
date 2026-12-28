@@ -25,11 +25,11 @@ export default function Services() {
   return (
     <section id="servicios" className={styles.services}>
       <div className={`container ${styles.header}`}>
-        <h3 className={styles.heading}>
+        <h2 className={styles.heading}>
           Skin Expertise<br />
           <em>&amp; Medicina</em><br />
           Estética Regenerativa
-        </h3>
+        </h2>
         <div className={styles.arrows}>
           <button onClick={() => scroll('prev')} aria-label="Anterior" className={styles.arrow}>
             <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M11 3L5 9l6 6" /></svg>
@@ -48,7 +48,7 @@ export default function Services() {
                 <Image src={s.img} alt={s.title} fill sizes="(max-width:768px) 280px, 380px" style={{ objectFit: 'cover' }} />
               </div>
               <div className={styles.cardBody}>
-                <h5 className={styles.cardTitle}>{s.title}</h5>
+                <h3 className={styles.cardTitle}>{s.title}</h3>
                 <ul className={styles.treatments}>
                   {s.treatments.map((t) => <li key={t}>{t}</li>)}
                 </ul>

@@ -10,7 +10,7 @@ import styles from './Nav.module.css'
 export const navLinks = [
   { label: 'Inicio',           href: '/' },
   { label: 'Skin Expertise',    href: '/skin-expertise' },
-  { label: 'Medicina Estética', href: '#skin-expertise' },
+  { label: 'Medicina Estética', href: '#servicios' },
   { label: 'El Método',        href: '#metodo' },
   { label: 'Blog',             href: '/blog' },
   { label: 'Contacto',         href: '#contacto' },
@@ -58,7 +58,7 @@ export default function Nav() {
             href.startsWith('#') ? (
               <a
                 key={label}
-                href={href}
+                href={`/${href}`}
                 className={`${styles.link} ${isActive(href) ? styles.linkActive : ''}`}
                 onClick={e => handleAnchorClick(e, href)}
               >
@@ -105,7 +105,7 @@ export default function Nav() {
             href.startsWith('#') ? (
               <a
                 key={label}
-                href={href}
+                href={`/${href}`}
                 className={`${styles.mobileLink} ${isActive(href) ? styles.mobileLinkActive : ''}`}
                 onClick={e => handleAnchorClick(e, href)}
               >

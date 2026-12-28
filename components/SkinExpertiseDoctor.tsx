@@ -1,15 +1,10 @@
 import Image from 'next/image'
+import { EMAIL, INSTAGRAM_URL } from '@/lib/site'
 import styles from './SkinExpertiseDoctor.module.css'
 
 function InstagramIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
-  )
-}
-
-function FacebookIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M15 4h-2a4 4 0 00-4 4v3H7v4h2v7h4v-7h3l1-4h-4V8a1 1 0 011-1h3z" /></svg>
   )
 }
 
@@ -25,8 +20,8 @@ export default function SkinExpertiseDoctor() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.imageCol}>
           <Image
-            src="/owner.png"
-            alt="Charlotte Dibon"
+            src="/owner.jpg"
+            alt="Charlotte Dibon, Skin Expert y fundadora de La Clinique"
             fill
             sizes="(max-width:900px) 100vw, 45vw"
             style={{ objectFit: 'cover', objectPosition: 'center top' }}
@@ -50,9 +45,8 @@ export default function SkinExpertiseDoctor() {
             Más que recomendar tratamientos, Charlotte busca comprender la historia completa de cada piel y convertirla en una estrategia clara, progresiva y realista.
           </p>
           <div className={styles.social}>
-            <a href="#" aria-label="Instagram" className={styles.socialIcon}><InstagramIcon /></a>
-            <a href="#" aria-label="Facebook" className={styles.socialIcon}><FacebookIcon /></a>
-            <a href="#" aria-label="Correo" className={styles.socialIcon}><MailIcon /></a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={styles.socialIcon}><InstagramIcon /></a>
+            <a href={`mailto:${EMAIL}`} aria-label="Correo" className={styles.socialIcon}><MailIcon /></a>
           </div>
         </div>
       </div>

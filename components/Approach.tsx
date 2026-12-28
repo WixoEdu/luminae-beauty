@@ -15,16 +15,16 @@ export default function Approach() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.textCol}>
           <p className={styles.eyebrow}>El Método La Clinique</p>
-          <h3 className={styles.heading}>
+          <h2 className={styles.heading}>
             Escuchar. Diagnosticar.<br />
             <em>Diseñar.</em> Acompañar.
-          </h3>
+          </h2>
           <ol className={styles.steps}>
             {steps.map((s) => (
               <li key={s.n} className={styles.step}>
                 <span className={styles.stepNum}>{s.n}</span>
                 <div>
-                  <h6 className={styles.stepTitle}>{s.title}</h6>
+                  <h3 className={styles.stepTitle}>{s.title}</h3>
                   <p className={styles.stepBody}>{s.body}</p>
                 </div>
               </li>
@@ -35,7 +35,7 @@ export default function Approach() {
 
         <div className={styles.imageCol}>
           <div className={styles.imgCircle}>
-            <Image src="/approach.jpg" alt="Nuestro enfoque" fill sizes="(max-width:900px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
+            <Image src="/approach.jpg" alt="Perfil de una mujer con la piel iluminada por el sol" fill sizes="(max-width:900px) 100vw, 45vw" style={{ objectFit: 'cover' }} />
           </div>
         </div>
       </div>

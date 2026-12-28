@@ -18,7 +18,7 @@ export default function BlogHeader() {
         <div className={styles.imgRight}>
           <Image
             src="/about_main.jpg"
-            alt="La Clinique Escazú"
+            alt=""
             fill
             priority
             sizes="50vw"
